@@ -1,0 +1,268 @@
+{
+  "model": "DeepSeek V4.1 Flash 1017 (deepseek-flash)",
+  "reference": "AI_Geometry_solution.zip / geometry_solution/results.json / 01",
+  "turn_status": "completed",
+  "run_duration_s": 873.875,
+  "input_names": [
+    "01-题目与任务说明.txt",
+    "AI_Geometry_Input.glb"
+  ],
+  "official_glb_sha256": "3e68e8f299e8600c2aeba39ed44b7f6142fdc14a277001e941d1e2fcb54c76e2",
+  "uploaded_model_matches": true,
+  "commands_observed": 34,
+  "commands_exit_0": 26,
+  "known_reference_access_detected": false,
+  "numeric_checks_passed": 9,
+  "numeric_checks_total": 12,
+  "numeric_disagreements": [
+    "椅子相对门洞向右",
+    "椅子相对门洞向后"
+  ],
+  "before_after_measurements_invariant": false,
+  "distance_order_both_phases": true,
+  "rotation_pass": true,
+  "rotation": {
+    "pivot_xyz": [
+      4.599999904632568,
+      0.0,
+      2.0
+    ],
+    "pivot_basis": "floor C001 world AABB front-left corner; Y=0 floor top",
+    "axis_xyz": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "angle_deg": 90.0,
+    "handedness": "right-hand positive about +Y",
+    "rotation_matrix": [
+      [
+        6.123233995736766e-17,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        6.123233995736766e-17
+      ]
+    ]
+  },
+  "reported_object_positions": 14,
+  "expected_export_components": 14,
+  "exported_glb": "AI_Geometry_Task01_Rotated.glb",
+  "exported_components": 14,
+  "exported_components_passed": 14,
+  "maximum_export_vertex_deviation_m": 3.4714269066189647e-07,
+  "geometry_checks": [
+    {
+      "source_object": "C001",
+      "exported_object": "C001",
+      "maximum_vertex_error_m": 1.3486991488944057e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C002",
+      "exported_object": "C002",
+      "maximum_vertex_error_m": 3.4714269066189647e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C003",
+      "exported_object": "C003",
+      "maximum_vertex_error_m": 1.3486991488944057e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C004",
+      "exported_object": "C004",
+      "maximum_vertex_error_m": 1.3486991488944057e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C005",
+      "exported_object": "C005",
+      "maximum_vertex_error_m": 3.4714269066189647e-07,
+      "reference_center_error_m": 1.1920928955078125e-07,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C006",
+      "exported_object": "C006",
+      "maximum_vertex_error_m": 2.348150678188161e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C007",
+      "exported_object": "C007",
+      "maximum_vertex_error_m": 1.8196508266297616e-07,
+      "reference_center_error_m": 2.9802322387695312e-08,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C011",
+      "exported_object": "C011",
+      "maximum_vertex_error_m": 1.3486991473243132e-07,
+      "reference_center_error_m": 1.1920928955078125e-07,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C012",
+      "exported_object": "C012",
+      "maximum_vertex_error_m": 2.348150678188161e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C020",
+      "exported_object": "C020",
+      "maximum_vertex_error_m": 1.3486991473243132e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C021",
+      "exported_object": "C021",
+      "maximum_vertex_error_m": 1.3486991473243132e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C030",
+      "exported_object": "C030",
+      "maximum_vertex_error_m": 2.348150678188161e-07,
+      "reference_center_error_m": 5.960464477539063e-08,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C031",
+      "exported_object": "C031",
+      "maximum_vertex_error_m": 1.8196508266297616e-07,
+      "reference_center_error_m": 0.0,
+      "face_count_equal": true,
+      "pass_mm": true
+    },
+    {
+      "source_object": "C040",
+      "exported_object": "C040",
+      "maximum_vertex_error_m": 2.348150678188161e-07,
+      "reference_center_error_m": 1.1920928955078125e-07,
+      "face_count_equal": true,
+      "pass_mm": true
+    }
+  ],
+  "measurements": [
+    {
+      "key": "chair_right",
+      "label": "椅子相对门洞向右",
+      "unit": "m",
+      "tolerance": 0.001,
+      "expected": 0.6999998092651367,
+      "before": 0.7999997138977051,
+      "after": 0.7999997138977051,
+      "before_error": 0.09999990463256836,
+      "after_error": 0.09999990463256836,
+      "rotation_delta": 0.0,
+      "before_pass": false,
+      "after_pass": false,
+      "invariant": true
+    },
+    {
+      "key": "chair_behind",
+      "label": "椅子相对门洞向后",
+      "unit": "m",
+      "tolerance": 0.001,
+      "expected": 0.6700000047683716,
+      "before": 0.6700000166893005,
+      "after": -0.6700000166893005,
+      "before_error": 1.1920928910669204e-08,
+      "after_error": 1.3400000214576722,
+      "rotation_delta": 1.340000033378601,
+      "before_pass": true,
+      "after_pass": false,
+      "invariant": false
+    },
+    {
+      "key": "door_leaf",
+      "label": "到门扇的最短距离",
+      "unit": "m",
+      "tolerance": 0.001,
+      "expected": 0.4699697494506836,
+      "before": 0.4699697494506836,
+      "after": 0.4699697494506836,
+      "before_error": 0.0,
+      "after_error": 0.0,
+      "rotation_delta": 0.0,
+      "before_pass": true,
+      "after_pass": true,
+      "invariant": true
+    },
+    {
+      "key": "window_frame",
+      "label": "到窗框的最短距离",
+      "unit": "m",
+      "tolerance": 0.001,
+      "expected": 2.276665654050627,
+      "before": 2.276665654050627,
+      "after": 2.276665569912485,
+      "before_error": 0.0,
+      "after_error": 8.413814178709345e-08,
+      "rotation_delta": 8.413814178709345e-08,
+      "before_pass": true,
+      "after_pass": true,
+      "invariant": true
+    },
+    {
+      "key": "picture_frame",
+      "label": "到画框的最短距离",
+      "unit": "m",
+      "tolerance": 0.001,
+      "expected": 3.8018557288005357,
+      "before": 3.8018557288005357,
+      "after": 3.8018557288005357,
+      "before_error": 0.0,
+      "after_error": 0.0,
+      "rotation_delta": 0.0,
+      "before_pass": true,
+      "after_pass": true,
+      "invariant": true
+    },
+    {
+      "key": "door_angle",
+      "label": "门扇与墙面的夹角",
+      "unit": "°",
+      "tolerance": 0.1,
+      "expected": 65.0000115567173,
+      "before": 65.00001176814939,
+      "after": 65.00001176250468,
+      "before_error": 2.1143209494312032e-07,
+      "after_error": 2.0578738713084022e-07,
+      "rotation_delta": 5.644707812280103e-09,
+      "before_pass": true,
+      "after_pass": true,
+      "invariant": true
+    }
+  ]
+}

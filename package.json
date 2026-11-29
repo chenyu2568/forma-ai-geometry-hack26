@@ -1,0 +1,22 @@
+{
+  "name": "forma-agent",
+  "version": "0.1.0",
+  "description": "Lightweight local BYOK agent workspace, powered by Codex App Server.",
+  "license": "GPL-3.0",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js && node test/geometry-preview.js"
+  },
+  "keywords": [
+    "codex",
+    "openai",
+    "coding-agent",
+    "web-ui",
+    "self-hosted",
+    "deepseek"
+  ]
+}

@@ -1,0 +1,27 @@
+services:
+  forma:
+    build:
+      context: .
+      args:
+        CODEX_VERSION: ${CODEX_VERSION:-0.149.0}
+    image: forma-agent:0.1.0
+    ports:
+      - "127.0.0.1:${FORMA_PORT:-10020}:13020"
+    environment:
+      CODEX_APPROVAL_POLICY: on-request
+      CODEX_SANDBOX: workspace-write
+      CODEX_MAX_UPLOAD_MB: 100
+    volumes:
+      - forma-home:/home/codex/.codex
+      - forma-workspace:/workspace
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 4g
+    cpus: 4
+    pids_limit: 256
+    restart: unless-stopped
+volumes:
+  forma-home:
+  forma-workspace:

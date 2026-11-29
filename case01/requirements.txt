@@ -1,0 +1,7 @@
+matplotlib==3.10.3
+numpy==2.2.6
+scipy==1.15.3
+trimesh==4.11.1
+shapely==2.1.2
+rtree==1.4.0
+manifold3d==3.1.1

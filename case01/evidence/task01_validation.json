@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "checks": {
+    "vertex_roundtrip_within_2um": true,
+    "bbox_centers_within_2um": true,
+    "distance_invariance_within_0.01mm": true,
+    "door_wall_angle_invariance_within_1e-5deg": true,
+    "pivot_axis_angle_recovered": true,
+    "pivot_vertex_on_reloaded_floor_within_2um": true
+  },
+  "roundtrip": {
+    "passed": true,
+    "checks": {
+      "vertex_roundtrip_within_2um": true,
+      "bbox_centers_within_2um": true,
+      "distance_invariance_within_0.01mm": true,
+      "door_wall_angle_invariance_within_1e-5deg": true,
+      "pivot_axis_angle_recovered": true,
+      "pivot_vertex_on_reloaded_floor_within_2um": true
+    },
+    "max_vertex_roundtrip_error_m": 2.384185791015625e-07,
+    "max_bbox_center_error_m": 1.1920928955078125e-07,
+    "max_absolute_distance_difference_after_rotation_m": 8.413814178709345e-08,
+    "distance_differences_after_rotation_m": {
+      "door_leaf": 0.0,
+      "window_frame": 8.413814178709345e-08,
+      "picture_frame": 0.0
+    },
+    "door_wall_angle_difference_after_rotation_deg": 5.644707812280103e-09,
+    "reloaded_pivot_vertex_distance_m": 0.0,
+    "recovered_transform": {
+      "rotation_matrix": [
+        [
+          6.983630231257926e-10,
+          1.370352771930371e-09,
+          0.9999999999999999
+        ],
+        [
+          -4.2056402837258217e-10,
+          0.9999999999999997,
+          -1.3703530386065634e-09
+        ],
+        [
+          -1.0000000000000002,
+          -4.2056391224232585e-10,
+          6.983634074050172e-10
+        ]
+      ],
+      "translation_xyz": [
+        2.599999893006324,
+        3.4767564383031413e-09,
+        6.599999904485906
+      ],
+      "axis_xyz": [
+        4.748945631821188e-10,
+        1.0,
+        -8.954584001514766e-10
+      ],
+      "angle_deg": 89.99999995998675,
+      "pivot_xyz": [
+        4.599999901050713,
+        0.0,
+        2.000000004831919
+      ],
+      "translation_residual_norm_m": 1.1985441344311165e-09
+    }
+  },
+  "independent_sampled_checks": {
+    "door_leaf": {
+      "label": "门扇 C011",
+      "distance_upper_bound_m": 0.4699697506445787,
+      "nominal_sample_spacing_m": 0.0039015902357607576,
+      "sample_count_per_direction": 250000,
+      "rng_seed": 20261129,
+      "note": "This is an independent sampled upper-bound check, not the primary exact result."
+    },
+    "window_frame": {
+      "label": "窗框 C020",
+      "distance_upper_bound_m": 2.2768120593618324,
+      "nominal_sample_spacing_m": 0.003586641076704566,
+      "sample_count_per_direction": 250000,
+      "rng_seed": 20261129,
+      "note": "This is an independent sampled upper-bound check, not the primary exact result."
+    },
+    "picture_frame": {
+      "label": "画框 C030",
+      "distance_upper_bound_m": 3.801877906736393,
+      "nominal_sample_spacing_m": 0.0022830675618621806,
+      "sample_count_per_direction": 250000,
+      "rng_seed": 20261129,
+      "note": "This is an independent sampled upper-bound check, not the primary exact result."
+    }
+  },
+  "self_tests": {
+    "passed": true,
+    "point_triangle_known_truth_error_m": 0.0,
+    "box_surface_known_truth_error_m": 0.0,
+    "plus_90_y_rotation_known_truth_error_m": 4.440892098500626e-16
+  },
+  "exported_glb": "D:\\DevTemp\\forma-video\\blind-profile\\workspace\\outputs\\AI_Geometry_Task01_Rotated.glb"
+}

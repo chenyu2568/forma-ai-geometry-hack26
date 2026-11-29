@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forma · Agent 工作台</title>
+  <script>
+    // 尽早应用主题，避免闪烁；默认跟随系统偏好
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('codexWebTheme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <strong>Forma<span class="brand-sub"> / Agent</span></strong>
+      </div>
+
+      <button id="newThreadBtn" class="btn primary new-thread-btn">＋ 新建任务</button>
+
+      <section id="threadListSection" class="grow">
+        <div class="history-head">
+          <h2 class="section-title">任务历史</h2>
+          <div class="history-tools">
+            <div class="history-tabs">
+              <button id="allTab" class="tab active">全部</button>
+              <button id="archivedTab" class="tab">归档</button>
+            </div>
+            <button id="manageBtn" class="tab manage-btn" title="多选管理">多选</button>
+          </div>
+        </div>
+        <input id="searchInput" type="search" placeholder="搜索会话…">
+        <div id="selectionBar" class="selection-bar hidden">
+          <span id="selCount" class="muted small">已选 0 项</span>
+          <button id="selectAllBtn" class="btn small">全选</button>
+          <button id="deleteSelectedBtn" class="btn small danger" disabled>删除</button>
+          <button id="cancelSelectBtn" class="btn small">取消</button>
+        </div>
+        <div id="projectList" class="project-list"></div>
+      </section>
+
+      <div class="sidebar-footer">
+        <span id="statusText" class="muted small">连接中…</span>
+        <div class="footer-actions">
+          <button id="themeBtn" class="btn icon-btn" title="切换亮暗主题">☀️</button>
+          <button id="settingsBtn" class="btn icon-btn" title="设置">⚙</button>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <header id="chatHeader">
+        <div>
+          <strong id="chatTitle">专业计算工作台</strong>
+          <div id="chatMeta" class="muted small"></div>
+        </div>
+        <div class="header-actions">
+          <button id="artifactsBtn" class="btn artifacts-trigger" aria-controls="artifactsPanel" aria-expanded="false" disabled>成果<span id="artifactsCount" hidden></span></button>
+          <button id="filePanelBtn" class="btn icon-btn" title="资源管理器">📁</button>
+          <input hidden id="shellCommandInput" placeholder="shell 命令（沙箱外、全权限，谨慎）">
+          <button hidden id="shellCommandBtn" class="btn">运行</button>
+          <button id="stopBtn" class="btn danger" disabled>停止</button>
+        </div>
+      </header>
+
+      <div id="errorBanner" class="error-banner hidden"></div>
+
+      <section id="artifactsPanel" class="artifacts-panel" aria-labelledby="artifactsHeading" hidden>
+        <div class="artifacts-inner">
+          <div class="artifacts-header">
+            <div><button id="artifactsBack" class="artifacts-back" type="button">← 返回对话</button><h1 id="artifactsHeading">工作区成果</h1><p id="artifactsContext" class="muted"></p></div>
+            <button id="artifactsRefresh" class="btn small" type="button">刷新</button>
+          </div>
+          <div id="artifactsEmpty" class="artifacts-empty" role="status"></div>
+          <div id="artifactsGrid" class="artifacts-grid" hidden>
+            <section class="artifact-stage" aria-labelledby="artifactTitle">
+              <div class="artifact-stage-head"><div><span id="artifactType" class="artifact-type"></span><h2 id="artifactTitle"></h2></div><button id="artifactExpand" class="btn small" type="button">放大</button></div>
+              <div id="artifactPreview" class="artifact-preview"></div>
+            </section>
+            <aside class="artifact-rail">
+              <section class="artifact-files-panel" aria-labelledby="artifactFilesHeading">
+                <div class="artifact-files-head"><h2 id="artifactFilesHeading">成果文件</h2><span id="artifactFilesCount" class="muted small"></span></div>
+                <div id="artifactFiles" class="artifact-files"></div>
+              </section>
+              <section id="artifactSummary" class="artifact-summary" hidden><h2>关键结果</h2><div id="artifactSummaryBody"></div></section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div id="workingIndicator" class="working hidden">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="label">Agent 正在执行任务…</span>
+      </div>
+
+      <div id="messages" class="messages"></div>
+      <section id="welcome" class="welcome">
+        <div class="eyebrow">LOCAL WORKSPACE · CODEX RUNTIME</div>
+        <h1>让 AI 动手完成任务。</h1>
+        <p>连接自己的模型 API，上传文件，使用真实的 Python 和 Shell 执行环境。每一次计算都有过程与成果。</p>
+        <div class="quick-actions">
+          <button data-task="请分析我上传的三维模型，列出各实体的尺寸、面积、体积、网格质量，并生成可复核报告。"><strong>几何分析</strong><span>尺寸 / 体积 / 空间关系</span></button>
+          <button data-task="请检查上传模型的碰撞与干涉，说明精度和假设，并输出独立验证数据。"><strong>碰撞检查</strong><span>相交 / 间距 / 验证</span></button>
+          <button data-task="请先检查上传的文件，然后根据我的要求编辑模型，保留原始文件并导出 GLB。"><strong>模型编辑</strong><span>切割 / 变换 / 导出</span></button>
+        </div>
+        <button id="welcomeSettings" class="btn">配置模型 API</button>
+        <span class="local-note">单用户 · 本地可信环境</span>
+      </section>
+
+      <footer id="composer">
+        <div id="artifactsNotice" class="artifacts-notice" hidden><span id="artifactsNoticeText"></span><button id="artifactsNoticeBtn" class="btn small" type="button">查看成果 →</button></div>
+        <div id="attachBar" class="attach-bar hidden"></div>
+        <div class="composer-controls">
+          <button id="attachBtn" class="btn small attach-btn" title="上传文件到当前项目临时目录">📎 上传文件</button>
+          <select id="permSelect" title="当前会话权限">
+            <option value="workspace" selected>工作区写入</option>
+            <option value="full">完全访问（仅可信容器）</option>
+            <option value="readonly">只读</option>
+          </select>
+          <select id="composerModelSelect" title="模型"></select>
+          <select id="effortSelect" title="推理强度">
+            <option value="">默认强度</option>
+            <option value="low">low</option>
+            <option value="medium">medium</option>
+            <option value="high">high</option>
+            <option value="max">max</option>
+          </select>
+        </div>
+        <div class="composer-row">
+          <textarea id="input" rows="1" placeholder="输入内容，未选会话时自动新建…（Enter 发送，Shift+Enter 换行）"></textarea>
+          <button id="sendBtn" class="btn primary" disabled>发送</button>
+        </div>
+        <input id="fileInput" type="file" multiple hidden>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 资源管理器（右侧抽屉，默认折叠） -->
+  <aside id="filePanel" class="file-panel hidden">
+    <div class="fp-head">
+      <strong>资源管理器</strong>
+      <button id="filePanelClose" class="btn icon-btn" title="关闭">×</button>
+    </div>
+    <div id="fpPath" class="fp-path"></div>
+    <div class="fp-toolbar">
+      <button id="fpUp" class="btn small">上级</button>
+      <button id="fpRefresh" class="btn small">刷新</button>
+    </div>
+    <ul id="fpList" class="fp-list"></ul>
+  </aside>
+
+  <!-- 文件预览弹窗 -->
+  <div id="previewModal" class="modal-backdrop hidden">
+    <div class="modal preview-modal">
+      <div class="fp-head">
+        <strong id="previewTitle"></strong>
+        <button id="previewClose" class="btn icon-btn" title="关闭">×</button>
+      </div>
+      <div id="previewBody" class="preview-body"></div>
+      <div class="modal-actions">
+        <button id="previewDownload" class="btn small">下载</button>
+        <button id="previewCloseBtn" class="btn small">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新建会话弹窗 -->
+  <div id="newThreadModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>新建会话</h2>
+      <label>项目 / 工作区名称
+        <input id="projectNameInput" placeholder="例如 my-project">
+      </label>
+      <div id="projectRootHint" class="muted small"></div>
+      <div id="projectStatus" class="project-status muted small hidden"></div>
+      <label>模型
+        <select id="modelSelect"></select>
+      </label>
+      <label>审批策略
+        <select id="approvalPolicySelect">
+          <option value="never">never（不询问，等同桌面端完全访问）</option>
+          <option value="untrusted">untrusted（安全命令自动放行）</option>
+          <option value="on-request" selected>on-request（需要时审批）</option>
+          <option value="granular">granular（细粒度）</option>
+        </select>
+      </label>
+      <label>沙箱
+        <select id="sandboxSelect">
+          <option value="danger-full-access">danger-full-access（完全访问）</option>
+          <option value="workspace-write" selected>workspace-write（仅工作区可写）</option>
+          <option value="read-only">read-only</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="createThreadBtn" class="btn primary">创建</button>
+        <button id="cancelThreadBtn" class="btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重命名弹窗 -->
+  <div id="renameModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>重命名会话</h2>
+      <label>名称
+        <input id="renameInput" placeholder="会话名称">
+      </label>
+      <div class="modal-actions">
+        <button id="renameSaveBtn" class="btn primary">保存</button>
+        <button id="renameCancelBtn" class="btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>设置</h2>
+      <div id="accountInfo" class="muted"></div>
+      <h3 class="settings-sub">模型提供商 · BYOK</h3><p class="muted small">需要支持 Responses API 及工具调用；仅支持 Chat Completions 的接口需自行配置兼容网关。密钥仅保存在本机 Codex 配置中。</p>
+      <label>提供商
+        <select id="providerSelect">
+          <option value="openai">OpenAI</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="qwen">阿里云百炼 Qwen</option>
+          <option value="moonshot">Moonshot Kimi</option>
+          <option value="zhipu">智谱 GLM</option>
+          <option value="doubao">火山方舟 Doubao</option>
+          <option value="baidu">百度千帆 ERNIE</option>
+          <option value="minimax">MiniMax</option>
+          <option value="siliconflow">硅基流动 SiliconFlow</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="ollama">Ollama（本地）</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="xai">xAI Grok</option>
+          <option value="custom">自定义 Responses API</option>
+        </select>
+      </label>
+      <label>Base URL
+        <input id="providerBaseUrl" placeholder="https://api.deepseek.com/">
+      </label>
+      <label>API Key
+        <input id="providerApiKey" type="password" placeholder="sk-...">
+      </label>
+      <label>模型名称
+        <input id="providerModel" list="modelDatalist" placeholder="deepseek-flash">
+        <datalist id="modelDatalist"></datalist>
+      </label>
+      <button id="queryModelsBtn" class="btn" type="button">获取模型列表（按 Base URL + API Key 查询）</button>
+      <button id="providerSaveBtn" class="btn primary">保存并应用</button>
+      <div id="providerStatus" class="muted small"></div>
+      <div class="divider"></div>
+      <div id="loginForms">
+        <label>OpenAI API Key
+          <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off">
+        </label>
+        <button id="apiKeyLoginBtn" class="btn">用 API Key 登录</button>
+        <div class="divider">或</div>
+        <button id="deviceCodeBtn" class="btn">ChatGPT 设备码登录</button>
+        <div id="deviceCodeBox" class="device-code hidden">
+          <p>打开 <a id="deviceCodeUrl" href="#" target="_blank" rel="noopener"></a></p>
+          <p>输入代码：<strong id="deviceCode" class="code"></strong></p>
+          <p class="muted small">完成授权后本页面会自动更新。</p>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn danger hidden">退出登录</button>
+      <div class="modal-actions">
+        <button id="closeSettingsBtn" class="btn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/model-viewer.min.js"></script>
+  <script src="/geometry-preview.js"></script>
+  <script src="/artifacts.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

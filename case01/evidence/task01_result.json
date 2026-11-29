@@ -1,0 +1,983 @@
+{
+  "task": "AI + Geometry 2026 task 01",
+  "input": "D:\\DevTemp\\forma-video\\blind-profile\\workspace\\.codex-uploads\\2852c659-1017-45da-a5fe-ea2facf88889\\AI_Geometry_Input.glb",
+  "scope": "AI_Geometry_Input.glb model group C only",
+  "units": "m",
+  "coordinate_system": {
+    "up_axis": "Y",
+    "handedness": "right-handed",
+    "room_open_side_before": "+Z"
+  },
+  "measurement_objects": {
+    "chair": "C040",
+    "door_leaf": "C011",
+    "door_opening": "clear opening between C006/C005 below C007",
+    "door_frame": [
+      "C005",
+      "C006",
+      "C007"
+    ],
+    "window_frame": "C020",
+    "window_glass_excluded": "C021",
+    "picture_frame": "C030",
+    "picture_panel_excluded": "C031"
+  },
+  "before": {
+    "chair_right_m": 0.7999997138977051,
+    "chair_behind_m": 0.6700000166893005,
+    "chair_minus_door_delta_xyz_m": [
+      0.7999997138977051,
+      0.0,
+      -0.6700000166893005
+    ],
+    "view_direction_xyz": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "right_direction_xyz": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "behind_direction_xyz": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "chair_center_xyz_m": [
+      5.299999713897705,
+      0.0,
+      0.3799999952316284
+    ],
+    "door_opening_floor_center_xyz_m": [
+      4.5,
+      0.0,
+      1.050000011920929
+    ],
+    "door_opening_info": {
+      "clear_width_m": 0.8999999761581421,
+      "clear_height_m": 2.049999713897705,
+      "wall_plane_x_m": 4.5,
+      "jamb_inner_z_m": [
+        0.6000000238418579,
+        1.5
+      ],
+      "projection_y_m": 0.0
+    },
+    "door_wall_angle_deg": 65.00001176814939,
+    "distances_m": {
+      "door_leaf": {
+        "distance_m": 0.4699697494506836,
+        "point_on_chair_xyz": [
+          5.424098491668701,
+          0.45000001788139343,
+          0.6299999952316284
+        ],
+        "point_on_target_xyz": [
+          5.424098491668701,
+          0.45000001788139343,
+          1.099969744682312
+        ],
+        "triangle_pair": [
+          6,
+          6
+        ],
+        "edge_or_vertex_case": "edge-edge",
+        "method": "exact exhaustive triangle-pair minimum",
+        "target_id": "C011",
+        "target": "door leaf solid, excluding doorway, frame and knob C012"
+      },
+      "window_frame": {
+        "distance_m": 2.276665654050627,
+        "point_on_chair_xyz": [
+          5.529999732971191,
+          0.8999999165534973,
+          0.16249999403953552
+        ],
+        "point_on_target_xyz": [
+          6.300000190734863,
+          0.8999999165534973,
+          -1.9799998998641968
+        ],
+        "triangle_pair": [
+          144,
+          0
+        ],
+        "edge_or_vertex_case": "a_face-b_vertex",
+        "method": "exact exhaustive triangle-pair minimum",
+        "target_id": "C020",
+        "target": "window frame, excluding glass C021"
+      },
+      "picture_frame": {
+        "distance_m": 3.8018557288005357,
+        "point_on_chair_xyz": [
+          5.529999732971191,
+          0.8999999761581421,
+          0.16249999403953552
+        ],
+        "point_on_target_xyz": [
+          9.320000648498535,
+          1.2000000476837158,
+          0.16249999403953552
+        ],
+        "triangle_pair": [
+          144,
+          0
+        ],
+        "edge_or_vertex_case": "a_vertex-b_face",
+        "method": "exact exhaustive triangle-pair minimum",
+        "target_id": "C030",
+        "target": "picture frame, excluding picture panel C031"
+      }
+    },
+    "distance_order_nearest_first": [
+      "door_leaf",
+      "window_frame",
+      "picture_frame"
+    ]
+  },
+  "after": {
+    "chair_right_m": 0.7999997138977051,
+    "chair_behind_m": -0.6700000166893005,
+    "chair_minus_door_delta_xyz_m": [
+      -0.6700000166893005,
+      0.0,
+      -0.7999997138977051
+    ],
+    "view_direction_xyz": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "right_direction_xyz": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "behind_direction_xyz": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "chair_center_xyz_m": [
+      2.9800000190734863,
+      0.0,
+      1.3000001907348633
+    ],
+    "door_opening_floor_center_xyz_m": [
+      3.6499998569488525,
+      0.0,
+      2.0999999046325684
+    ],
+    "door_opening_info": {
+      "clear_width_m": -0.26000022888183594,
+      "clear_height_m": 2.049999713897705,
+      "wall_plane_x_m": 3.6499998569488525,
+      "jamb_inner_z_m": [
+        2.2300000190734863,
+        1.9699997901916504
+      ],
+      "projection_y_m": 0.0
+    },
+    "door_wall_angle_deg": 65.00001176250468,
+    "distances_m": {
+      "door_leaf": {
+        "distance_m": 0.4699697494506836,
+        "point_on_chair_xyz": [
+          3.2300000190734863,
+          0.45000001788139343,
+          1.1759014129638672
+        ],
+        "point_on_target_xyz": [
+          3.69996976852417,
+          0.45000001788139343,
+          1.1759014129638672
+        ],
+        "triangle_pair": [
+          6,
+          6
+        ],
+        "edge_or_vertex_case": "edge-edge",
+        "method": "exact exhaustive triangle-pair minimum"
+      },
+      "window_frame": {
+        "distance_m": 2.276665569912485,
+        "point_on_chair_xyz": [
+          2.7624998092651367,
+          0.8999999165534973,
+          1.070000171661377
+        ],
+        "point_on_target_xyz": [
+          0.6200000047683716,
+          0.8999999165534973,
+          0.2999997138977051
+        ],
+        "triangle_pair": [
+          144,
+          0
+        ],
+        "edge_or_vertex_case": "a_face-b_vertex",
+        "method": "exact exhaustive triangle-pair minimum"
+      },
+      "picture_frame": {
+        "distance_m": 3.8018557288005357,
+        "point_on_chair_xyz": [
+          2.7624998092651367,
+          0.8999999761581421,
+          1.070000171661377
+        ],
+        "point_on_target_xyz": [
+          2.7624998092651367,
+          1.2000000476837158,
+          -2.720000743865967
+        ],
+        "triangle_pair": [
+          144,
+          0
+        ],
+        "edge_or_vertex_case": "a_vertex-b_face",
+        "method": "exact exhaustive triangle-pair minimum"
+      }
+    },
+    "distance_order_nearest_first": [
+      "door_leaf",
+      "window_frame",
+      "picture_frame"
+    ]
+  },
+  "rotation": {
+    "pivot_xyz": [
+      4.599999904632568,
+      0.0,
+      2.0
+    ],
+    "pivot_basis": "floor C001 world AABB front-left corner; Y=0 floor top",
+    "axis_xyz": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "angle_deg": 90.0,
+    "handedness": "right-hand positive about +Y",
+    "rotation_matrix": [
+      [
+        6.123233995736766e-17,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        6.123233995736766e-17
+      ]
+    ]
+  },
+  "object_centers": [
+    {
+      "id": "C001",
+      "role": "floor",
+      "before_world_bbox_center_xyz_m": [
+        6.999999761581421,
+        -0.05999999865889549,
+        0.0
+      ],
+      "after_world_bbox_center_xyz_m": [
+        2.5999999046325684,
+        -0.05999999865889549,
+        -0.39999985694885254
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          4.599999904632568,
+          -0.11999999731779099,
+          -2.0
+        ],
+        [
+          9.399999618530273,
+          0.0,
+          2.0
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          0.5999999046325684,
+          -0.11999999731779099,
+          -2.799999713897705
+        ],
+        [
+          4.599999904632568,
+          0.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "id": "C002",
+      "role": "west_wall_with_doorway",
+      "before_world_bbox_center_xyz_m": [
+        4.5,
+        1.5,
+        0.0
+      ],
+      "after_world_bbox_center_xyz_m": [
+        2.5999999046325684,
+        1.5,
+        2.0999999046325684
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          4.400000095367432,
+          0.0,
+          -2.0
+        ],
+        [
+          4.599999904632568,
+          3.0,
+          2.0
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          0.5999999046325684,
+          0.0,
+          2.0
+        ],
+        [
+          4.599999904632568,
+          3.0,
+          2.1999998092651367
+        ]
+      ]
+    },
+    {
+      "id": "C003",
+      "role": "rear_wall_with_window_opening",
+      "before_world_bbox_center_xyz_m": [
+        7.0,
+        1.5,
+        -2.0999998450279236
+      ],
+      "after_world_bbox_center_xyz_m": [
+        0.5000000596046448,
+        1.5,
+        -0.40000009536743164
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          4.399999618530273,
+          0.0,
+          -2.1999998092651367
+        ],
+        [
+          9.600000381469727,
+          3.0,
+          -1.9999998807907104
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          0.40000009536743164,
+          0.0,
+          -3.000000476837158
+        ],
+        [
+          0.6000000238418579,
+          3.0,
+          2.200000286102295
+        ]
+      ]
+    },
+    {
+      "id": "C004",
+      "role": "east_wall",
+      "before_world_bbox_center_xyz_m": [
+        9.5,
+        1.5,
+        0.0
+      ],
+      "after_world_bbox_center_xyz_m": [
+        2.5999999046325684,
+        1.5,
+        -2.9000000953674316
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          9.399999618530273,
+          0.0,
+          -2.0
+        ],
+        [
+          9.600000381469727,
+          3.0,
+          2.0
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          0.5999999046325684,
+          0.0,
+          -3.000000476837158
+        ],
+        [
+          4.599999904632568,
+          3.0,
+          -2.799999713897705
+        ]
+      ]
+    },
+    {
+      "id": "C005",
+      "role": "door_opening_right_jamb",
+      "before_world_bbox_center_xyz_m": [
+        4.5,
+        1.0499999523162842,
+        1.524999976158142
+      ],
+      "after_world_bbox_center_xyz_m": [
+        4.124999761581421,
+        1.0499999523162842,
+        2.0999999046325684
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          4.369999885559082,
+          0.0,
+          1.5
+        ],
+        [
+          4.630000114440918,
+          2.0999999046325684,
+          1.5499999523162842
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          4.099999904632568,
+          0.0,
+          1.9699997901916504
+        ],
+        [
+          4.149999618530273,
+          2.0999999046325684,
+          2.2300000190734863
+        ]
+      ]
+    },
+    {
+      "id": "C006",
+      "role": "door_opening_left_jamb",
+      "before_world_bbox_center_xyz_m": [
+        4.5,
+        1.0499999523162842,
+        0.5750000476837158
+      ],
+      "after_world_bbox_center_xyz_m": [
+        3.174999952316284,
+        1.0499999523162842,
+        2.0999999046325684
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          4.369999885559082,
+          0.0,
+          0.5500000715255737
+        ],
+        [
+          4.630000114440918,
+          2.0999999046325684,
+          0.6000000238418579
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          3.1500000953674316,
+          0.0,
+          1.9699997901916504
+        ],
+        [
+          3.1999998092651367,
+          2.0999999046325684,
+          2.2300000190734863
+        ]
+      ]
+    },
+    {
+      "id": "C007",
+      "role": "door_opening_header",
+      "before_world_bbox_center_xyz_m": [
+        4.5,
+        2.0749998092651367,
+        1.0499999821186066
+      ],
+      "after_world_bbox_center_xyz_m": [
+        3.6499998569488525,
+        2.0749998092651367,
+        2.0999999046325684
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          4.369999885559082,
+          2.049999713897705,
+          0.5999999642372131
+        ],
+        [
+          4.630000114440918,
+          2.0999999046325684,
+          1.5
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          3.1999998092651367,
+          2.049999713897705,
+          1.9699997901916504
+        ],
+        [
+          4.099999904632568,
+          2.0999999046325684,
+          2.2300000190734863
+        ]
+      ]
+    },
+    {
+      "id": "C011",
+      "role": "door_leaf",
+      "before_world_bbox_center_xyz_m": [
+        5.033775329589844,
+        1.024999976158142,
+        1.30404794216156
+      ],
+      "after_world_bbox_center_xyz_m": [
+        3.904047966003418,
+        1.024999976158142,
+        1.5662245750427246
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          4.626547336578369,
+          0.009999990463256836,
+          1.099969744682312
+        ],
+        [
+          5.441003322601318,
+          2.0399999618530273,
+          1.508126139640808
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          3.69996976852417,
+          0.009999990463256836,
+          1.15899658203125
+        ],
+        [
+          4.108126163482666,
+          2.0399999618530273,
+          1.9734525680541992
+        ]
+      ]
+    },
+    {
+      "id": "C012",
+      "role": "door_knob",
+      "before_world_bbox_center_xyz_m": [
+        5.360937595367432,
+        0.9999999701976776,
+        1.201141595840454
+      ],
+      "after_world_bbox_center_xyz_m": [
+        3.8011415004730225,
+        0.9999999701976776,
+        1.2390623092651367
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          5.326070785522461,
+          0.9649999737739563,
+          1.1662747859954834
+        ],
+        [
+          5.395804405212402,
+          1.034999966621399,
+          1.2360084056854248
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          3.7662746906280518,
+          0.9649999737739563,
+          1.204195499420166
+        ],
+        [
+          3.836008310317993,
+          1.034999966621399,
+          1.2739291191101074
+        ]
+      ]
+    },
+    {
+      "id": "C020",
+      "role": "window_frame",
+      "before_world_bbox_center_xyz_m": [
+        7.0,
+        1.5999999344348907,
+        -2.0999998450279236
+      ],
+      "after_world_bbox_center_xyz_m": [
+        0.5000000596046448,
+        1.5999999344348907,
+        -0.40000009536743164
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          6.300000190734863,
+          0.8999999165534973,
+          -2.2199997901916504
+        ],
+        [
+          7.699999809265137,
+          2.299999952316284,
+          -1.9799998998641968
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          0.38000011444091797,
+          0.8999999165534973,
+          -1.0999999046325684
+        ],
+        [
+          0.6200000047683716,
+          2.299999952316284,
+          0.2999997138977051
+        ]
+      ]
+    },
+    {
+      "id": "C021",
+      "role": "window_glass",
+      "before_world_bbox_center_xyz_m": [
+        7.0,
+        1.5999998450279236,
+        -2.0999999046325684
+      ],
+      "after_world_bbox_center_xyz_m": [
+        0.5,
+        1.5999998450279236,
+        -0.40000009536743164
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          6.360000133514404,
+          0.9599999189376831,
+          -2.109999895095825
+        ],
+        [
+          7.639999866485596,
+          2.239999771118164,
+          -2.0899999141693115
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          0.49000000953674316,
+          0.9599999189376831,
+          -1.0399999618530273
+        ],
+        [
+          0.5099999904632568,
+          2.239999771118164,
+          0.23999977111816406
+        ]
+      ]
+    },
+    {
+      "id": "C030",
+      "role": "picture_frame",
+      "before_world_bbox_center_xyz_m": [
+        9.360000610351562,
+        1.649999976158142,
+        -0.11999988555908203
+      ],
+      "after_world_bbox_center_xyz_m": [
+        2.4799999594688416,
+        1.649999976158142,
+        -2.760000705718994
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          9.320000648498535,
+          1.2000000476837158,
+          -0.7199999094009399
+        ],
+        [
+          9.40000057220459,
+          2.0999999046325684,
+          0.4800001382827759
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          1.8799999952316284,
+          1.2000000476837158,
+          -2.8000006675720215
+        ],
+        [
+          3.0799999237060547,
+          2.0999999046325684,
+          -2.720000743865967
+        ]
+      ]
+    },
+    {
+      "id": "C031",
+      "role": "picture_panel",
+      "before_world_bbox_center_xyz_m": [
+        9.372499465942383,
+        1.649999976158142,
+        -0.11999988555908203
+      ],
+      "after_world_bbox_center_xyz_m": [
+        2.4800000190734863,
+        1.649999976158142,
+        -2.7724995613098145
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          9.359999656677246,
+          1.2799999713897705,
+          -0.6399999260902405
+        ],
+        [
+          9.38499927520752,
+          2.0199999809265137,
+          0.4000001549720764
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          1.9600000381469727,
+          1.2799999713897705,
+          -2.784999370574951
+        ],
+        [
+          3.0,
+          2.0199999809265137,
+          -2.7599997520446777
+        ]
+      ]
+    },
+    {
+      "id": "C040",
+      "role": "chair",
+      "before_world_bbox_center_xyz_m": [
+        5.299999713897705,
+        0.44999998807907104,
+        0.3799999952316284
+      ],
+      "after_world_bbox_center_xyz_m": [
+        2.9800000190734863,
+        0.44999998807907104,
+        1.3000001907348633
+      ],
+      "before_world_bbox_bounds_m": [
+        [
+          5.069999694824219,
+          0.0,
+          0.12999999523162842
+        ],
+        [
+          5.529999732971191,
+          0.8999999761581421,
+          0.6299999952316284
+        ]
+      ],
+      "after_world_bbox_bounds_m": [
+        [
+          2.7300000190734863,
+          0.0,
+          1.070000171661377
+        ],
+        [
+          3.2300000190734863,
+          0.8999999761581421,
+          1.5300002098083496
+        ]
+      ]
+    }
+  ],
+  "door_wall_angle_method": {
+    "before": {
+      "wall_plane_center_xyz_m": [
+        4.5,
+        0.0,
+        0.5249999761581421
+      ],
+      "wall_normal_xyz": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "wall_long_axis_xyz": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "door_long_axis_xyz": [
+        0.906307873839444,
+        0.0,
+        -0.4226180755914572
+      ],
+      "door_thickness_axis_xyz": [
+        -0.4226180755914572,
+        0.0,
+        -0.906307873839444
+      ],
+      "door_width_m": 0.8800003215251746,
+      "door_thickness_m": 0.040000107204842615,
+      "computed_from_in_plane_axes_deg": 65.00001176814939,
+      "computed_from_normals_deg": 65.00001176814939,
+      "acute_angle_deg": 65.00001176814939
+    },
+    "after": {
+      "wall_plane_center_xyz_m": [
+        3.1249998807907104,
+        0.0,
+        2.0999999046325684
+      ],
+      "wall_normal_xyz": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "wall_long_axis_xyz": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "door_long_axis_xyz": [
+        0.422618075680739,
+        0.0,
+        0.9063078737978111
+      ],
+      "door_thickness_axis_xyz": [
+        -0.9063078737978112,
+        0.0,
+        0.42261807568073906
+      ],
+      "door_width_m": 0.8800003216541259,
+      "door_thickness_m": 0.04000010725104487,
+      "computed_from_in_plane_axes_deg": 65.0000117625051,
+      "computed_from_normals_deg": 65.0000117625051,
+      "acute_angle_deg": 65.0000117625051
+    }
+  },
+  "independent_sampled_checks": {
+    "door_leaf": {
+      "label": "门扇 C011",
+      "distance_upper_bound_m": 0.4699697506445787,
+      "nominal_sample_spacing_m": 0.0039015902357607576,
+      "sample_count_per_direction": 250000,
+      "rng_seed": 20261129,
+      "note": "This is an independent sampled upper-bound check, not the primary exact result."
+    },
+    "window_frame": {
+      "label": "窗框 C020",
+      "distance_upper_bound_m": 2.2768120593618324,
+      "nominal_sample_spacing_m": 0.003586641076704566,
+      "sample_count_per_direction": 250000,
+      "rng_seed": 20261129,
+      "note": "This is an independent sampled upper-bound check, not the primary exact result."
+    },
+    "picture_frame": {
+      "label": "画框 C030",
+      "distance_upper_bound_m": 3.801877906736393,
+      "nominal_sample_spacing_m": 0.0022830675618621806,
+      "sample_count_per_direction": 250000,
+      "rng_seed": 20261129,
+      "note": "This is an independent sampled upper-bound check, not the primary exact result."
+    }
+  },
+  "self_tests": {
+    "passed": true,
+    "point_triangle_known_truth_error_m": 0.0,
+    "box_surface_known_truth_error_m": 0.0,
+    "plus_90_y_rotation_known_truth_error_m": 4.440892098500626e-16
+  },
+  "unit_evidence": {
+    "scale": "1 source unit = 1 m",
+    "basis": "task requests metres plus standard door/room/chair dimensions in the scene",
+    "chair_extents_m": [
+      0.46000003814697266,
+      0.8999999761581421,
+      0.5
+    ],
+    "door_leaf_height_m": 2.0299999713897705,
+    "door_opening_width_m": 0.8999999761581421,
+    "door_opening_height_m": 2.049999713897705,
+    "room_height_m": 3.0
+  },
+  "validation": {
+    "passed": true,
+    "checks": {
+      "vertex_roundtrip_within_2um": true,
+      "bbox_centers_within_2um": true,
+      "distance_invariance_within_0.01mm": true,
+      "door_wall_angle_invariance_within_1e-5deg": true,
+      "pivot_axis_angle_recovered": true,
+      "pivot_vertex_on_reloaded_floor_within_2um": true
+    },
+    "max_vertex_roundtrip_error_m": 2.384185791015625e-07,
+    "max_bbox_center_error_m": 1.1920928955078125e-07,
+    "max_absolute_distance_difference_after_rotation_m": 8.413814178709345e-08,
+    "distance_differences_after_rotation_m": {
+      "door_leaf": 0.0,
+      "window_frame": 8.413814178709345e-08,
+      "picture_frame": 0.0
+    },
+    "door_wall_angle_difference_after_rotation_deg": 5.644707812280103e-09,
+    "reloaded_pivot_vertex_distance_m": 0.0,
+    "recovered_transform": {
+      "rotation_matrix": [
+        [
+          6.983630231257926e-10,
+          1.370352771930371e-09,
+          0.9999999999999999
+        ],
+        [
+          -4.2056402837258217e-10,
+          0.9999999999999997,
+          -1.3703530386065634e-09
+        ],
+        [
+          -1.0000000000000002,
+          -4.2056391224232585e-10,
+          6.983634074050172e-10
+        ]
+      ],
+      "translation_xyz": [
+        2.599999893006324,
+        3.4767564383031413e-09,
+        6.599999904485906
+      ],
+      "axis_xyz": [
+        4.748945631821188e-10,
+        1.0,
+        -8.954584001514766e-10
+      ],
+      "angle_deg": 89.99999995998675,
+      "pivot_xyz": [
+        4.599999901050713,
+        0.0,
+        2.000000004831919
+      ],
+      "translation_residual_norm_m": 1.1985441344311165e-09
+    }
+  }
+}

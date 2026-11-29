@@ -1,0 +1,198 @@
+{
+  "checks_passed": 26,
+  "checks_total": 26,
+  "cases": {
+    "official_input": {
+      "chair_right": {
+        "actual": 0.6999996253422145,
+        "expected": 0.6999998092651367,
+        "absolute_error": 1.839229222255767e-07,
+        "limit": 0.001,
+        "passed": true
+      },
+      "chair_behind": {
+        "actual": 0.6700001075153958,
+        "expected": 0.6700000047683716,
+        "absolute_error": 1.0274702422208293e-07,
+        "limit": 0.001,
+        "passed": true
+      },
+      "door_leaf": {
+        "actual": 0.4699697494506836,
+        "expected": 0.4699697494506836,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "window_frame": {
+        "actual": 2.276665654050627,
+        "expected": 2.276665654050627,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "picture_frame": {
+        "actual": 3.8018557288005357,
+        "expected": 3.8018557288005357,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "door_angle": {
+        "actual": 65.00001176814939,
+        "expected": 65.0000115567173,
+        "absolute_error": 2.1143209494312032e-07,
+        "limit": 0.1,
+        "passed": true
+      }
+    },
+    "reloaded_90_degree_export": {
+      "chair_right": {
+        "actual": 0.6999996253422278,
+        "expected": 0.6999998092651367,
+        "absolute_error": 1.8392290890290042e-07,
+        "limit": 0.001,
+        "passed": true
+      },
+      "chair_behind": {
+        "actual": 0.6699999287014622,
+        "expected": 0.6700000047683716,
+        "absolute_error": 7.606690943795513e-08,
+        "limit": 0.001,
+        "passed": true
+      },
+      "door_leaf": {
+        "actual": 0.4699697494506836,
+        "expected": 0.4699697494506836,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "window_frame": {
+        "actual": 2.276665569912485,
+        "expected": 2.276665654050627,
+        "absolute_error": 8.413814178709345e-08,
+        "limit": 0.001,
+        "passed": true
+      },
+      "picture_frame": {
+        "actual": 3.8018557288005357,
+        "expected": 3.8018557288005357,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "door_angle": {
+        "actual": 65.00001176250468,
+        "expected": 65.0000115567173,
+        "absolute_error": 2.0578738713084022e-07,
+        "limit": 0.1,
+        "passed": true
+      }
+    },
+    "world_yaw_37_deg_and_translation": {
+      "chair_right": {
+        "actual": 0.6999996253422145,
+        "expected": 0.6999996253422145,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "chair_behind": {
+        "actual": 0.6700001075153955,
+        "expected": 0.6700001075153958,
+        "absolute_error": 3.3306690738754696e-16,
+        "limit": 0.001,
+        "passed": true
+      },
+      "door_leaf": {
+        "actual": 0.46996974945068415,
+        "expected": 0.4699697494506836,
+        "absolute_error": 5.551115123125783e-16,
+        "limit": 0.001,
+        "passed": true
+      },
+      "window_frame": {
+        "actual": 2.276665654050627,
+        "expected": 2.276665654050627,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "picture_frame": {
+        "actual": 3.8018557288005352,
+        "expected": 3.8018557288005357,
+        "absolute_error": 4.440892098500626e-16,
+        "limit": 0.001,
+        "passed": true
+      },
+      "door_angle": {
+        "actual": 65.00001176336836,
+        "expected": 65.00001176814939,
+        "absolute_error": 4.781028906108986e-09,
+        "limit": 0.1,
+        "passed": true
+      }
+    },
+    "uniform_scale_1_25": {
+      "chair_right": {
+        "actual": 0.8749995316777683,
+        "expected": 0.8749995316777681,
+        "absolute_error": 2.220446049250313e-16,
+        "limit": 0.001,
+        "passed": true
+      },
+      "chair_behind": {
+        "actual": 0.8375001343942448,
+        "expected": 0.8375001343942448,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "door_leaf": {
+        "actual": 0.5874621868133545,
+        "expected": 0.5874621868133545,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "window_frame": {
+        "actual": 2.8458320675632836,
+        "expected": 2.8458320675632836,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "picture_frame": {
+        "actual": 4.752319661000669,
+        "expected": 4.752319661000669,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      },
+      "door_angle": {
+        "actual": 65.00001176531427,
+        "expected": 65.00001176814939,
+        "absolute_error": 2.8351223591016605e-09,
+        "limit": 0.1,
+        "passed": true
+      }
+    },
+    "chair_translation": {
+      "chair_right": {
+        "actual": 0.8999996253422138,
+        "expected": 0.8999996253422144,
+        "absolute_error": 6.661338147750939e-16,
+        "limit": 0.001,
+        "passed": true
+      },
+      "chair_behind": {
+        "actual": 0.8200001075153959,
+        "expected": 0.8200001075153959,
+        "absolute_error": 0.0,
+        "limit": 0.001,
+        "passed": true
+      }
+    }
+  }
+}
